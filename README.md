@@ -15,7 +15,7 @@ Cloud Build produces one Docker image. I deploy it as two services with differen
 
 ## Access and answer quality
 
-Each service has its own least-privilege service account. Only the private agent can read the model key from Secret Manager. The public website keeps its spending record across restarts.
+I gave the website permission to call the agent while keeping the model key in Secret Manager, accessible only to the private agent. Each service runs under its own identity. Firestore preserves the website’s daily spending record across restarts.
 
 When the approved material does not answer a question, the assistant directs the visitor to a person. The documented configuration uses OpenAI GPT-6.2 Sol and can switch to Gemini or Claude through a model setting.
 
